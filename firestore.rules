@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // PENTING: ganti ADMIN_EMAIL@example.com dengan email admin asli
+    // dalam huruf kecil semua sebelum deploy.
+    // Contoh: return request.auth != null
+    //   && request.auth.token.email.lower() == "admin.kursus@gmail.com";
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email.lower() == "ADMIN_EMAIL@example.com";
+    }
+
+    // Hanya admin yang boleh membaca dan menulis semua data dashboard.
+    // Pengguna lain dan pengunjung tanpa login otomatis ditolak.
+    match /students/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /groups/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /schedules/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /attendance/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /payments/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Default deny untuk collection lain.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
