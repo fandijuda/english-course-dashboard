@@ -1,6 +1,8 @@
-# English Course Management Dashboard — Firebase
+# INDRI CLASS — Dashboard (Firebase)
 
-Dashboard web responsif berbahasa Indonesia untuk usaha kursus bahasa Inggris rumahan tingkat SD–SMA. Hanya owner/administrator yang memakai sistem.
+Dashboard web responsif berbahasa Indonesia untuk INDRI CLASS (English Learning — Learning Made Personal), kursus bahasa Inggris rumahan di Baubau tingkat SD–SMA, dibimbing langsung oleh Ms. Indri. Hanya owner/administrator yang memakai sistem.
+
+Identitas brand: Pine Green `#2E7D5B`, Sage Green `#B7C9A3`, Sunny Yellow `#FFD75E`, Warm Cream `#FBF8EF`; Manrope ExtraBold untuk judul, Nunito Sans untuk isi. Layanan: Private Class, Group Class, dan Home Class (guru datang ke rumah siswa, dikelola sebagai Private Class).
 
 Stack gratis awal:
 
@@ -106,7 +108,7 @@ Jangan deploy sebelum placeholder email diganti, karena admin tidak akan bisa me
 
 1. Di Firebase Console, buka **Project settings** melalui ikon gerigi.
 2. Pada bagian **Your apps**, klik ikon **Web** (`</>`).
-3. Beri nickname, misalnya `English Course Dashboard`.
+3. Beri nickname, misalnya `INDRI CLASS Dashboard`.
 4. Tidak perlu mencentang Firebase Hosting pada tahap pendaftaran app bila opsinya membingungkan; Hosting akan dihubungkan lewat CLI.
 5. Klik **Register app**.
 6. Firebase menampilkan konfigurasi seperti:

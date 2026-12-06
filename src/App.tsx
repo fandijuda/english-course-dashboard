@@ -47,7 +47,7 @@ function paymentStatus(amountDue: number, amountPaid: number): PaymentStatus {
 }
 function statusBadge(status: string) {
   const color = status === 'Aktif' || status === 'Lunas' || status === 'Hadir'
-    ? 'bg-emerald-50 text-emerald-700'
+    ? 'bg-[#2E7D5B]/10 text-[#2E7D5B]'
     : status === 'Sebagian' || status === 'Izin'
       ? 'bg-amber-50 text-amber-700'
       : status === 'Sakit'
@@ -61,7 +61,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
     <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center">
-      <BookOpenCheck className="mx-auto mb-3 text-orange-500" size={30} />
+      <BookOpenCheck className="mx-auto mb-3 text-[#2E7D5B]" size={30} />
       <p className="font-bold text-slate-800">{title}</p>
       <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">{text}</p>
     </div>
@@ -154,16 +154,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
-      <aside className="no-print hidden bg-slate-950 text-white lg:flex lg:flex-col">
+      <aside className="no-print hidden bg-[#1E4D38] text-white lg:flex lg:flex-col">
         <div className="border-b border-white/10 p-6">
           <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-orange-600"><GraduationCap /></div>
-            <div><p className="font-extrabold leading-tight">English Course</p><p className="text-xs text-slate-400">Management Dashboard</p></div>
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#FFD75E] text-[#1E4D38]"><GraduationCap /></div>
+            <div><p className="font-extrabold leading-tight">INDRI CLASS<span className="text-[#FFD75E]">.</span></p><p className="text-xs text-slate-400">English Learning • Baubau</p></div>
           </div>
         </div>
         <nav className="flex-1 space-y-1 p-4">
           {tabs.map((item) => (
-            <button key={item.id} onClick={() => setTab(item.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${tab === item.id ? 'bg-orange-600 text-white' : 'text-slate-300 hover:bg-white/10'}`}>
+            <button key={item.id} onClick={() => setTab(item.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${tab === item.id ? 'bg-[#2E7D5B] text-white' : 'text-slate-300 hover:bg-white/10'}`}>
               {item.icon}{item.label}
             </button>
           ))}
@@ -179,12 +179,12 @@ export default function App() {
       <div className="min-w-0">
         <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
-            <div className="flex items-center gap-2 font-extrabold"><span className="grid h-9 w-9 place-items-center rounded-lg bg-orange-600 text-white"><GraduationCap size={19} /></span>English Course</div>
+            <div className="flex items-center gap-2 font-extrabold"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#2E7D5B] text-white"><GraduationCap size={19} /></span>INDRI CLASS<span className="text-[#2E7D5B]">.</span></div>
             <button className="icon-btn" aria-label="Logout" onClick={() => void signOut(auth!)}><LogOut size={18} /></button>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3">
             {tabs.map((item) => (
-              <button key={item.id} onClick={() => setTab(item.id)} className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ${tab === item.id ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+              <button key={item.id} onClick={() => setTab(item.id)} className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ${tab === item.id ? 'bg-[#2E7D5B] text-white' : 'bg-slate-100 text-slate-600'}`}>
                 {item.icon}{item.label}
               </button>
             ))}
@@ -193,7 +193,7 @@ export default function App() {
 
         <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
           {error && <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">{error}</div>}
-          {notice && <div className="no-print mb-5 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800"><span>{notice}</span><button aria-label="Tutup pemberitahuan" onClick={() => setNotice('')}><X size={17} /></button></div>}
+          {notice && <div className="no-print mb-5 flex items-center justify-between rounded-xl border border-[#B7C9A3] bg-[#B7C9A3]/25 p-4 text-sm font-medium text-[#1E4D38]"><span>{notice}</span><button aria-label="Tutup pemberitahuan" onClick={() => setNotice('')}><X size={17} /></button></div>}
           {loading ? <CenteredMessage text="Memuat data dari Firestore…" /> : (
             <>
               {tab === 'dashboard' && <Dashboard data={data} go={setTab} />}
@@ -220,10 +220,10 @@ function SetupPage() {
   return (
     <main className="grid min-h-screen place-items-center p-4">
       <section className="card w-full max-w-2xl p-6 sm:p-8">
-        <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-orange-600 text-white"><GraduationCap /></div>
+        <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[#2E7D5B] text-white"><GraduationCap /></div>
         <h1 className="text-2xl font-extrabold">Setup Firebase belum lengkap</h1>
         <p className="mt-2 text-slate-600">Dashboard belum terhubung ke Firebase. Isi file <code>.env</code> dari Firebase Console &gt; Project settings &gt; Your apps &gt; Web app, lalu build/deploy ulang:</p>
-        <pre className="mt-5 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-slate-100">VITE_FIREBASE_API_KEY=...{'\n'}VITE_FIREBASE_AUTH_DOMAIN=...{'\n'}VITE_FIREBASE_PROJECT_ID=...{'\n'}VITE_FIREBASE_STORAGE_BUCKET=...{'\n'}VITE_FIREBASE_MESSAGING_SENDER_ID=...{'\n'}VITE_FIREBASE_APP_ID=...</pre>
+        <pre className="mt-5 overflow-x-auto rounded-xl bg-[#1E4D38] p-4 text-sm text-slate-100">VITE_FIREBASE_API_KEY=...{'\n'}VITE_FIREBASE_AUTH_DOMAIN=...{'\n'}VITE_FIREBASE_PROJECT_ID=...{'\n'}VITE_FIREBASE_STORAGE_BUCKET=...{'\n'}VITE_FIREBASE_MESSAGING_SENDER_ID=...{'\n'}VITE_FIREBASE_APP_ID=...</pre>
         <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm text-slate-600">
           <li>Aktifkan Authentication Email/Password dan buat user admin.</li>
           <li>Buat Firestore Database mode production.</li>
@@ -256,11 +256,13 @@ function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,#ffedd5,transparent_38%),#f4f6fb] p-4">
+    <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,#FFD75E59,transparent_38%),#FBF8EF] p-4">
       <form onSubmit={submit} className="card w-full max-w-md p-6 sm:p-8">
-        <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-orange-600 text-white"><GraduationCap /></div>
-        <h1 className="text-2xl font-extrabold">Login Administrator</h1>
-        <p className="mt-1 text-sm text-slate-500">Dashboard khusus pemilik usaha kursus bahasa Inggris.</p>
+        <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[#2E7D5B] text-white"><GraduationCap /></div>
+        <p className="font-extrabold text-[#2E7D5B]">INDRI CLASS<span className="text-[#2E7D5B]">.</span></p>
+        <p className="text-xs font-semibold text-slate-400">English Learning — Learning Made Personal</p>
+        <h1 className="mt-3 text-2xl font-extrabold">Login Administrator</h1>
+        <p className="mt-1 text-sm text-slate-500">Dashboard khusus pemilik INDRI CLASS, Baubau — dibimbing langsung oleh Ms. Indri.</p>
         <div className="mt-6 space-y-4">
           <Field label="Email"><input className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
           <Field label="Password"><input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
@@ -304,6 +306,15 @@ function Dashboard({ data, go }: { data: DashboardData; go: (tab: Tab) => void }
   return (
     <>
       <SectionHeader title="Dashboard" subtitle="Ringkasan operasional kursus hari ini." />
+      <div className="mb-5 grid gap-3 rounded-xl border border-[#B7C9A3] bg-[#B7C9A3]/25 p-4 sm:grid-cols-3">
+        {[
+          { title: 'Growth', text: 'Tumbuh selangkah demi selangkah.' },
+          { title: 'Confidence', text: 'Berani bicara tanpa takut salah.' },
+          { title: 'Personal Learning', text: 'Belajar yang personal, sesuai anak.' },
+        ].map((item) => (
+          <div key={item.title}><p className="font-extrabold text-[#1E4D38]">{item.title}</p><p className="text-sm text-slate-600">{item.text}</p></div>
+        ))}
+      </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map((card) => (
           <button key={card.label} onClick={() => go(card.tab)} className="card p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md">
@@ -320,7 +331,7 @@ function Dashboard({ data, go }: { data: DashboardData; go: (tab: Tab) => void }
             <div className="space-y-3">{todaySchedules.map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
                 <div><p className="font-bold">{s.title}</p><p className="text-sm text-slate-500">{s.classType} • {scheduleOwner(s)}{s.location ? ` • ${s.location}` : ''}</p></div>
-                <span className="shrink-0 rounded-lg bg-orange-50 px-3 py-2 text-sm font-bold text-orange-700">{s.startTime}–{s.endTime}</span>
+                <span className="shrink-0 rounded-lg bg-[#FFD75E]/25 px-3 py-2 text-sm font-bold text-[#2E7D5B]">{s.startTime}–{s.endTime}</span>
               </div>
             ))}</div>
           )}
@@ -443,7 +454,7 @@ function Students(props: PageProps) {
           <div className="table-wrap"><table><thead><tr><th>Siswa</th><th>Jenjang / Sekolah</th><th>Kelas</th><th>Orang tua</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>{filtered.map((s) => (
               <tr key={s.id}>
-                <td><button className="font-bold text-orange-700 hover:underline" onClick={() => setSelected(s)}>{s.fullName}</button><p className="text-xs text-slate-400">Bergabung {formatDate(s.joinedDate)}</p></td>
+                <td><button className="font-bold text-[#2E7D5B] hover:underline" onClick={() => setSelected(s)}>{s.fullName}</button><p className="text-xs text-slate-400">Bergabung {formatDate(s.joinedDate)}</p></td>
                 <td>{s.educationLevel}<p className="text-xs text-slate-400">{s.schoolName || '-'}</p></td>
                 <td>{s.classType}</td>
                 <td>{s.parentName || '-'}<p className="text-xs text-slate-400">{s.parentWhatsapp}</p></td>
@@ -459,7 +470,7 @@ function Students(props: PageProps) {
       </section>
 
       {selected && (
-        <div className="fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4" onClick={() => setSelected(null)}>
+        <div className="fixed inset-0 z-40 grid place-items-center bg-[#1E4D38]/50 p-4" onClick={() => setSelected(null)}>
           <section className="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-start justify-between"><div><h3 className="text-xl font-extrabold">{selected.fullName}</h3><p className="text-sm text-slate-500">{selected.educationLevel} • {selected.classType} Class</p></div><button className="icon-btn" onClick={() => setSelected(null)}><X size={17} /></button></div>
             <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-3 text-sm">
@@ -511,6 +522,7 @@ function Classes(props: PageProps) {
   return (
     <>
       <SectionHeader title="Kelas" subtitle="Atur Group Class dan lihat siswa Private Class." />
+      <p className="mb-5 rounded-xl border border-[#B7C9A3] bg-[#B7C9A3]/25 p-4 text-sm text-slate-700"><span className="font-extrabold text-[#1E4D38]">Home Class:</span> guru datang ke rumah siswa — dikelola sebagai Private Class, isi lokasi mengajar dengan alamat rumah siswa.</p>
       <div className="grid gap-6 xl:grid-cols-2">
         <section className="card p-5">
           <h3 className="mb-4 text-lg font-extrabold">Group Class</h3>
@@ -535,7 +547,7 @@ function Classes(props: PageProps) {
             ))}</div>
           )}
           {memberGroupId && (
-            <div className="mt-5 rounded-xl bg-orange-50 p-4">
+            <div className="mt-5 rounded-xl bg-[#FFD75E]/25 p-4">
               <p className="mb-3 font-bold">Anggota {props.data.groups.find((g) => g.id === memberGroupId)?.name}</p>
               {groupStudents.length === 0 ? <p className="text-sm text-slate-500">Belum ada siswa aktif berjenis Group Class.</p> : (
                 <div className="grid gap-2 sm:grid-cols-2">{groupStudents.map((s) => (
@@ -618,11 +630,11 @@ function Schedules(props: PageProps) {
           {[1, 2, 3, 4, 5, 6, 0].map((day) => {
             const items = props.data.schedules.filter((s) => s.dayOfWeek === day).sort((a, b) => a.startTime.localeCompare(b.startTime));
             return (
-              <section key={day} className={`card p-4 ${day === new Date().getDay() ? 'ring-2 ring-orange-200' : ''}`}>
+              <section key={day} className={`card p-4 ${day === new Date().getDay() ? 'ring-2 ring-[#B7C9A3]' : ''}`}>
                 <h3 className="mb-3 font-extrabold">{days[day]}{day === new Date().getDay() ? ' • Hari ini' : ''}</h3>
                 {items.length === 0 ? <p className="text-sm text-slate-400">Tidak ada jadwal.</p> : <div className="space-y-3">{items.map((s) => (
                   <div key={s.id} className="rounded-xl bg-slate-50 p-3">
-                    <div className="flex items-start justify-between gap-2"><div><p className="font-bold">{s.title}</p><p className="text-xs text-slate-500">{s.classType} • {ownerName(s)}</p></div><span className="text-sm font-bold text-orange-700">{s.startTime}–{s.endTime}</span></div>
+                    <div className="flex items-start justify-between gap-2"><div><p className="font-bold">{s.title}</p><p className="text-xs text-slate-500">{s.classType} • {ownerName(s)}</p></div><span className="text-sm font-bold text-[#2E7D5B]">{s.startTime}–{s.endTime}</span></div>
                     {(s.location || s.notes) && <p className="mt-2 text-xs text-slate-500">{[s.location, s.notes].filter(Boolean).join(' • ')}</p>}
                     <div className="mt-3 flex gap-2"><button className="btn-secondary !px-3 !py-1.5 text-xs" onClick={() => edit(s)}><Pencil size={14} /> Edit</button><button className="btn-danger !px-3 !py-1.5 text-xs" onClick={() => { if (confirm(`Hapus jadwal ${s.title}?`)) void mutate(() => deleteDoc(doc(db!, 'schedules', s.id)), props, 'Jadwal dihapus.'); }}><Trash2 size={14} /> Hapus</button></div>
                   </div>
@@ -801,7 +813,7 @@ function Reports({ data }: { data: DashboardData }) {
             {months.map((m) => (
               <div key={m.key} className="text-center">
                 <p className="mb-2 truncate text-[11px] font-bold text-slate-600 sm:text-xs">{formatMoney(m.income)}</p>
-                <div className="mx-auto flex h-36 w-full max-w-16 items-end rounded-t-xl bg-slate-100"><div className="w-full rounded-t-xl bg-orange-600" style={{ height: `${Math.max(3, (m.income / maxIncome) * 100)}%` }} /></div>
+                <div className="mx-auto flex h-36 w-full max-w-16 items-end rounded-t-xl bg-slate-100"><div className="w-full rounded-t-xl bg-[#2E7D5B]" style={{ height: `${Math.max(3, (m.income / maxIncome) * 100)}%` }} /></div>
                 <p className="mt-2 text-[11px] text-slate-500 sm:text-xs">{m.label}</p>
               </div>
             ))}
@@ -897,7 +909,7 @@ function Backup(props: PageProps) {
       <SectionHeader title="Backup & Pemulihan" subtitle="Unduh backup JSON berkala dan pulihkan data bila diperlukan." />
       <div className="grid gap-6 md:grid-cols-2">
         <section className="card p-6">
-          <Download className="mb-4 text-orange-600" size={30} />
+          <Download className="mb-4 text-[#2E7D5B]" size={30} />
           <h3 className="text-lg font-extrabold">Unduh Backup</h3>
           <p className="mt-2 text-sm leading-6 text-slate-500">Menyimpan siswa, grup, jadwal, absensi, dan pembayaran ke satu file JSON. Simpan file ini di tempat aman.</p>
           <button className="btn-primary mt-5" onClick={exportBackup}><Download size={17} /> Download Backup JSON</button>
